@@ -1,132 +1,104 @@
 <!--
-  GitHub Profile README for github.com/nika-d-red
-  Every activity card (streak, calendar, snake, activity graph, trophies) is
-  regenerated daily by .github/workflows/profile-cards.yml and served as a
-  static SVG from the output branch, so nothing here can be rate-limited.
+  cards/build.mjs draws every card from the live contribution calendar, and .github/workflows/profile-cards.yml
+  publishes them to the output branch four times a day. Each <picture> picks a phone layout or a still card.
 -->
 
-## 🛠️ Tech stack
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero-narrow-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero-still.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero-narrow.svg">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero.svg" width="100%" alt="Akshay Hooda, designer and engineer. I draw typefaces, write shaders and build interfaces, and every piece runs live.">
+</picture></p>
 
-### Languages
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![GLSL](https://img.shields.io/badge/GLSL-5586A4?style=for-the-badge&logo=opengl&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-
-### Frameworks & libraries
-![React](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js%2016-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![R3F](https://img.shields.io/badge/R3F-000000?style=for-the-badge&logo=react&logoColor=61DAFB)
-![WebGL2](https://img.shields.io/badge/WebGL2-990000?style=for-the-badge&logo=webgl&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Radix UI](https://img.shields.io/badge/Radix%20UI-161618?style=for-the-badge&logo=radixui&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer%20Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
-![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)
-![Zustand](https://img.shields.io/badge/Zustand-433E38?style=for-the-badge&logoColor=white)
-![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=for-the-badge&logo=storybook&logoColor=white)
-![React Flow](https://img.shields.io/badge/React%20Flow-FF0072?style=for-the-badge&logoColor=white)
-
-### Backend, infra, databases
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare%20R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
-### Build, test, tooling
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![esbuild](https://img.shields.io/badge/esbuild-FFCF00?style=for-the-badge&logo=esbuild&logoColor=black)
-![Turbopack](https://img.shields.io/badge/Turbopack-EF4444?style=for-the-badge&logo=turbo&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
-![pnpm](https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-
-### AI engineering
-![Claude](https://img.shields.io/badge/Claude%20Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Cursor](https://img.shields.io/badge/Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
-![GPT](https://img.shields.io/badge/GPT-412991?style=for-the-badge&logo=openai&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logoColor=white)
-
-### Design tools
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-F5792A?style=for-the-badge&logo=blender&logoColor=white)
-![Cinema 4D](https://img.shields.io/badge/Cinema%204D-011A6A?style=for-the-badge&logo=maxon&logoColor=white)
-![After Effects](https://img.shields.io/badge/After%20Effects-9999FF?style=for-the-badge&logo=adobeaftereffects&logoColor=white)
-![Photoshop](https://img.shields.io/badge/Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white)
-![Illustrator](https://img.shields.io/badge/Illustrator-FF9A00?style=for-the-badge&logo=adobeillustrator&logoColor=white)
-![DaVinci Resolve](https://img.shields.io/badge/DaVinci%20Resolve-233A51?style=for-the-badge&logo=davinciresolve&logoColor=white)
-![Spline](https://img.shields.io/badge/Spline-1B1B1F?style=for-the-badge&logo=spline&logoColor=white)
-![Framer](https://img.shields.io/badge/Framer-0055FF?style=for-the-badge&logo=framer&logoColor=white)
-![Webflow](https://img.shields.io/badge/Webflow-4353FF?style=for-the-badge&logo=webflow&logoColor=white)
-![Dribbble](https://img.shields.io/badge/Dribbble-EA4C89?style=for-the-badge&logo=dribbble&logoColor=white)
-
----
-
-## 📊 GitHub stats
-
-<p align="center">
-  <img height="195" src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/streak.svg" alt="Current streak" />
+<p>
+  <a href="https://www.linkedin.com/in/callmeak/"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-linkedin.svg" height="44" alt="LinkedIn"></a>
+  <a href="https://x.com/Neo_D_Red"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-x.svg" height="44" alt="X"></a>
+  <a href="https://www.instagram.com/madeby_yaksha/"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-instagram.svg" height="44" alt="Instagram"></a>
+  <a href="mailto:hooda.akshay11@gmail.com"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-email.svg" height="44" alt="Email"></a>
+  <a href="https://experiments.akhooda.com"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-experiments.svg" height="44" alt="Experiments"></a>
 </p>
 
----
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools-narrow-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools-still.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools-narrow.svg">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools.svg" width="100%" alt="The tools I work with, from TypeScript, GLSL and Three.js to Figma, Blender and Claude Code">
+</picture></p>
 
-## 🐍 Contribution snake
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/streak-narrow-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/streak-still.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/streak-narrow.svg">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/streak.svg" width="100%" alt="My current GitHub streak, with one tick for every day">
+</picture></p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/github-contribution-grid-snake.svg" />
-    <img alt="Contribution snake — regenerated daily" src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
-</p>
+### What I have been making
 
----
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="https://rarexp.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/rare-experience-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/rare-experience.webp" width="100%" alt="Rare Experience in motion"></picture></a></p>
+      <p><a href="https://rarexp.akhooda.com"><b>Rare Experience</b></a><br>A library of components, shaders and effects, each one picked by hand.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="https://onesans.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/one-sans-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/one-sans.webp" width="100%" alt="One Sans in motion"></picture></a></p>
+      <p><a href="https://onesans.akhooda.com"><b>One Sans</b></a><br>My own typeface for TV screens, drawn in code and read from across the room.</p>
+    </td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="https://stateofcinema.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/state-of-experiences-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/state-of-experiences.webp" width="100%" alt="The State of Experiences in motion"></picture></a></p>
+      <p><a href="https://stateofcinema.akhooda.com"><b>The State of Experiences</b></a><br>A streaming sign-up told as one flight down a river of light.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="https://longtake.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/long-take-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/long-take.webp" width="100%" alt="Long Take in motion"></picture></a></p>
+      <p><a href="https://longtake.akhooda.com"><b>Long Take</b></a><br>Scroll walks you through films from 2010 to 2025, because depth is time.</p>
+    </td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="https://asciidance.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/ascii-dance-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/ascii-dance.webp" width="100%" alt="ASCII Dance in motion"></picture></a></p>
+      <p><a href="https://asciidance.akhooda.com"><b>ASCII Dance</b></a><br>A dance film played through a live braille shader that your cursor scrambles.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="https://aiwave.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/ai-wave-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/ai-wave.webp" width="100%" alt="AI Wave in motion"></picture></a></p>
+      <p><a href="https://aiwave.akhooda.com"><b>AI Wave</b></a><br>A wave of light that carries one view of a real web page into the next.</p>
+    </td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><a href="https://strawberry.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/strawberry-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/strawberry.webp" width="100%" alt="Strawberry in motion"></picture></a></p>
+      <p><a href="https://strawberry.akhooda.com"><b>Strawberry</b></a><br>A real-time strawberry in Three.js, judged against real studio photographs.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><a href="https://egg.akhooda.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/egg-still.webp"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/main/assets/work/egg.webp" width="100%" alt="Egg on a Hot Pan in motion"></picture></a></p>
+      <p><a href="https://egg.akhooda.com"><b>Egg on a Hot Pan</b></a><br>A fried egg cooked by physics, with a yolk you can poke.</p>
+    </td>
+  </tr>
+</table>
 
-## 📈 Contribution activity
+There is more on [experiments.akhooda.com](https://experiments.akhooda.com), and every piece there runs live.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/activity.svg" alt="Contribution activity" />
-</p>
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/year-narrow-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/year-still.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/year-narrow.svg">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/year.svg" width="100%" alt="My last year on GitHub as a city, with one tower for every day">
+</picture></p>
 
----
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/snake-narrow-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/snake-still.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/snake-narrow.svg">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/snake.svg" width="100%" alt="A snake that eats my contribution graph, one day at a time">
+</picture></p>
 
-## 🏆 Trophies
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/trophy.svg" alt="GitHub trophies" />
-</p>
-
----
-
-## 🌐 Connect
-
-<p align="left">
-  <a href="https://x.com/hooda_akshay_" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white" alt="Twitter" />
-  </a>
-  <a href="https://www.linkedin.com/in/callmeak/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://dribbble.com/akshayhooda" target="_blank">
-    <img src="https://img.shields.io/badge/Dribbble-EA4C89?style=for-the-badge&logo=dribbble&logoColor=white" alt="Dribbble" />
-  </a>
-  <a href="https://www.instagram.com/madeby_yaksha/" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-  </a>
-  <a href="https://rare.lab" target="_blank">
-    <img src="https://img.shields.io/badge/Rare.lab-7C3AED?style=for-the-badge&logoColor=white" alt="Rare.lab" />
-  </a>
-  <a href="mailto:hooda.akshay11@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
-
----
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/activity-narrow-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/activity-still.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/activity-narrow.svg">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/activity.svg" width="100%" alt="My contributions over the last 30 days">
+</picture></p>

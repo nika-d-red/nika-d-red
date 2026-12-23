@@ -12,6 +12,7 @@ export const GREY = {
   800: '#333333',
   900: '#242424',
   950: '#191919',
+  975: '#141414',
   1000: '#0f0f0f',
 }
 
@@ -23,6 +24,8 @@ export const EMBER = '#ff6d35'
 /** A sine in and out as an SMIL key spline, so a value moves the way a wave does. */
 export const SINE = '.37 0 .63 1'
 
+/** The ground of a panel, lit from the top left. */
+const STAGE = ['#1d1d1d', '#111111']
 const CORNER = 14
 const DOT_STEP = 10
 
@@ -64,7 +67,7 @@ export function panel({ width, height, label, defs = '', style = '', dots = fals
     <mask id="field"><rect width="${width}" height="${height}" fill="url(#fade)"/></mask>`
   const drawing = `<defs>
     <radialGradient id="stage" cx="0" cy="0" r="1" gradientTransform="translate(.22 0) scale(1.2 .9)">
-      ${stops([0, '#1d1d1d'], [0.72, '#111111'])}
+      ${stops([0, STAGE[0]], [0.72, STAGE[1]])}
     </radialGradient>
     <linearGradient id="lit" x2="1" y2="0">${stops([0, '#fff', 0.16], [0.7, '#fff', 0.03])}</linearGradient>
     <clipPath id="panel"><rect width="${width}" height="${height}" rx="${CORNER}"/></clipPath>${dots ? field : ''}

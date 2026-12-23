@@ -95,7 +95,7 @@ export function drawActivity({ days }, { size, live }) {
     <circle cx="${round(peakX)}" cy="${round(peakY)}" r="3.4" fill="${GREY[50]}"/>
     ${text(peakName, { x: nameX, y: peakY - 12, size: 13.5, weight: 600, anchor: 'middle' })}
     ${live ? `<circle class="halo" cx="${todayX}" cy="${todayY}" r="4" fill="${EMBER}"/>` : ''}
-    <circle cx="${todayX}" cy="${todayY}" r="4.4" fill="${EMBER}" stroke="#141414" stroke-width="2"/>
+    <circle cx="${todayX}" cy="${todayY}" r="4.4" fill="${EMBER}" stroke="${GREY[975]}" stroke-width="2"/>
     ${dates.join('')}`,
   })
 }

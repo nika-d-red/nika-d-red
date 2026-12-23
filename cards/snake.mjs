@@ -17,14 +17,14 @@ const REGROW = 0.6 // share of the loop after which an eaten day comes back
 const EATEN = 0.24 // size of an eaten day
 /** The length of a turn as a share of a straight step. A turn is one quadratic curve around the cell. */
 const TURN = (Math.SQRT2 + Math.log(1 + Math.SQRT2)) / (2 * Math.SQRT2)
-const LEVELS = ['#1f1f1f', GREY[700], GREY[500], GREY[300], GREY[50]]
+const LEVELS = [GREY[900], GREY[700], GREY[500], GREY[300], GREY[50]]
 /** The body is a stack of strokes that all end at the head, so it tapers and cools toward the tail. */
 const BODY = Array.from({ length: 10 }, (_, i) => {
   const share = i / 9
   return {
     cells: mix(16, 2, share),
     width: mix(0.2, 0.74, share ** 0.7),
-    color: blend('#2a1a13', EMBER, mix(0.2, 1, share)),
+    color: blend(GREY[900], EMBER, mix(0.2, 1, share)),
   }
 })
 

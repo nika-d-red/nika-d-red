@@ -38,7 +38,7 @@ function onRing({ x, y }, radius, slot) {
   return `${round(x + radius * Math.cos(angle))} ${round(y + radius * Math.sin(angle))}`
 }
 
-function ring(days, center, live) {
+function ring(days, center, head, live) {
   const shown = days.slice(-LAP)
   const firstSlot = days.length - shown.length
   const peak = busiest(shown).count
@@ -71,10 +71,10 @@ function ring(days, center, live) {
   return `<g stroke-linecap="round" stroke-width="1.5">
       <path stroke="${GREY[800]}" d="${ahead.join('')}"/>
       <g stroke="${GREY[50]}">${passed.join('')}</g>
-      <path stroke="${EMBER}" stroke-width="2.4" d="${tick(shown[today], today)}"/>
+      <path stroke="${head}" stroke-width="2.4" d="${tick(shown[today], today)}"/>
     </g>
-    ${live ? `<circle class="halo" style="animation-delay:${beat}s" cx="${x}" cy="${y}" r="3.6" fill="${EMBER}"/>` : ''}
-    <circle cx="${x}" cy="${y}" r="3.6" fill="${EMBER}"/>`
+    ${live ? `<circle class="halo" style="animation-delay:${beat}s" cx="${x}" cy="${y}" r="3.6" fill="${head}"/>` : ''}
+    <circle cx="${x}" cy="${y}" r="3.6" fill="${head}"/>`
 }
 
 /** The count, on wheels that each take one full turn and land on the digit they left. */
@@ -136,7 +136,8 @@ export function drawStreak(data, { size, live }) {
   const layout = SIZES[size]
   const { center, list: at } = layout
   // Between two streaks the card holds up the longest one.
-  const run = data.current.length > 0 ? data.current : data.longest
+  const running = data.current.length > 0
+  const run = running ? data.current : data.longest
   const count = run.length
   const unit = count === 1 ? 'day in a row' : 'days in a row'
   const figure = { x: center.x, y: center.y + 18, size: 78 }
@@ -152,10 +153,10 @@ export function drawStreak(data, { size, live }) {
     </linearGradient>
     <mask id="window"><rect x="${center.x - 100}" y="${top}" width="200" height="${height}" fill="url(#rims)"/></mask>
     ${live ? spin({ x: center.x - 100, y: top - 20, width: 200, height: height + 40 }) : ''}`,
-    body: `${ring(run, center, live)}
+    body: `${ring(run, center, running ? EMBER : GREY[400], live)}
     ${odometer(count, figure, live)}
     ${text(unit, { x: center.x, y: center.y + 50, size: 16, fill: TEXT.muted, anchor: 'middle' })}
-    ${heading(run === data.current ? 'My streak' : 'My longest streak', LEGEND, { x: at.left, y: at.top })}
+    ${heading(running ? 'My streak' : 'My longest streak', LEGEND, { x: at.left, y: at.top })}
     ${list(facts(data, run), { ...at, top: at.top + 74 }).join('\n    ')}`,
   })
 }

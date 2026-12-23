@@ -7,10 +7,11 @@
   <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero-narrow-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero-still.svg">
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero-narrow.svg">
-  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero.svg" width="100%" alt="Akshay Hooda, designer and engineer. I draw typefaces, write shaders and build interfaces, and every piece runs live.">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/hero.svg" width="100%" alt="Design with purpose, impact with vision. Staff Design Engineer at FOX.">
 </picture></p>
 
 <p>
+  <a href="https://akhooda.com"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-site.svg" height="44" alt="akhooda.com"></a>
   <a href="https://www.linkedin.com/in/callmeak/"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-linkedin.svg" height="44" alt="LinkedIn"></a>
   <a href="https://x.com/Neo_D_Red"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-x.svg" height="44" alt="X"></a>
   <a href="https://www.instagram.com/madeby_yaksha/"><img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/link-instagram.svg" height="44" alt="Instagram"></a>
@@ -22,7 +23,7 @@
   <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools-narrow-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools-still.svg">
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools-narrow.svg">
-  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools.svg" width="100%" alt="The tools I work with, from TypeScript, GLSL and Three.js to Figma, Blender and Claude Code">
+  <img src="https://raw.githubusercontent.com/nika-d-red/nika-d-red/output/tools.svg" width="100%" alt="What I do, from UI/UX, animation and design systems to type design and shaders, and the tools I do it with">
 </picture></p>
 
 <p><picture>

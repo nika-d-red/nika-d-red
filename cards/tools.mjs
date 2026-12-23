@@ -1,10 +1,52 @@
-// The tools as rows of pills. A glint crosses the card and lights the edge of each pill it passes.
+// The skills and the tools as rows of pills. A glint crosses the card and lights the edge of each pill it passes.
 
 import { PILL_DEFS, pill, pillWidth } from './lib/pill.mjs'
 import { text } from './lib/type.mjs'
-import { panel, round, TEXT } from './lib/theme.mjs'
+import { LIGHT, panel, round, TEXT } from './lib/theme.mjs'
 
 const GROUPS = {
+  Skills: [
+    ['UI/UX'],
+    ['Animation'],
+    ['3D motion design'],
+    ['Immersive media'],
+    ['Design systems'],
+    ['State machines'],
+    ['Interaction design'],
+    ['Product design'],
+    ['Micro-interactions'],
+    ['Prototyping'],
+    ['Design engineering'],
+    ['User research'],
+    ['Information architecture'],
+    ['Front-end engineering'],
+    ['Design tokens'],
+    ['Design ops'],
+    ['Figma plugins'],
+    ['Accessibility'],
+    ['Cross-platform design'],
+    ['TV interfaces'],
+    ['Type design'],
+    ['Icon design'],
+    ['Illustration'],
+    ['Brand identity'],
+    ['Art direction'],
+    ['Character animation'],
+    ['Storyboarding'],
+    ['Sound design'],
+    ['Brand films'],
+    ['Video editing'],
+    ['Visual effects'],
+    ['Shaders'],
+    ['Creative coding'],
+    ['Physics simulation'],
+    ['Scroll storytelling'],
+    ['Real-time 3D'],
+    ['Data visualization'],
+    ['Node editors'],
+    ['Compilers'],
+    ['AI agents'],
+  ],
   Code: [
     ['TypeScript', 'typescript'],
     ['JavaScript', 'javascript'],
@@ -95,21 +137,21 @@ export function drawTools(_, { size, live }) {
   const start = padding + label
   const parts = []
   let y = padding
-  for (const [name, tools] of Object.entries(GROUPS)) {
+  for (const [name, entries] of Object.entries(GROUPS)) {
     if (label === 0) y += 14
     parts.push(text(name, { x: padding, y: label === 0 ? y - 4 : y + 21, size: 14, fill: TEXT.muted }))
     if (label === 0) y += 8
     let x = start
-    for (const [toolName, icon] of tools) {
-      const tool = { label: toolName, icon }
-      const room = pillWidth(tool, PILL.size)
+    for (const [entryName, icon] of entries) {
+      const entry = { label: entryName, icon }
+      const room = pillWidth(entry, PILL.size)
       if (x > start && x + room > width - padding) {
         x = start
         y += PILL.height + PILL.gap
       }
       const wait = round((x + y) / GLINT.speed)
-      const glint = live ? `class="glint" style="animation-delay:${wait}s" stroke="#fff"` : ''
-      parts.push(pill(tool, { ...PILL, x, y, glint }))
+      const glint = live ? `class="glint" style="animation-delay:${wait}s" stroke="${LIGHT.bright}"` : ''
+      parts.push(pill(entry, { ...PILL, x, y, glint }))
       x += room + PILL.gap
     }
     y += PILL.height + GROUP_GAP
@@ -117,7 +159,7 @@ export function drawTools(_, { size, live }) {
   return panel({
     width,
     height: y - GROUP_GAP + padding,
-    label: `Tools I work with: ${Object.values(GROUPS)
+    label: `What I do and the tools I work with: ${Object.values(GROUPS)
       .flat()
       .map(([name]) => name)
       .join(', ')}`,

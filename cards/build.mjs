@@ -4,7 +4,7 @@
 //                                                      narrow for phones, still for reduced motion
 //   links ────────────────────────────────────► <out>/link-<name>.svg
 //
-// Usage: GITHUB_TOKEN=... node cards/build.mjs <login> <out folder>
+// Usage: node cards/build.mjs <login> <first year> <out folder>
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -27,12 +27,10 @@ const CARDS = {
   activity: drawActivity,
 }
 
-const [login, out] = process.argv.slice(2)
-if (!login || !out || !process.env.GITHUB_TOKEN) {
-  throw new Error('Usage: GITHUB_TOKEN=... node cards/build.mjs <login> <out folder>')
-}
+const [login, firstYear, out] = process.argv.slice(2)
+if (!out) throw new Error('Usage: node cards/build.mjs <login> <first year> <out folder>')
 
-const days = await readCalendar(login, process.env.GITHUB_TOKEN)
+const days = await readCalendar(login, Number(firstYear))
 const data = { days, ...streaks(days) }
 mkdirSync(out, { recursive: true })
 for (const [name, draw] of Object.entries(CARDS)) {

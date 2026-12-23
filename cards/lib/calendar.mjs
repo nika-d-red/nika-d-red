@@ -1,46 +1,32 @@
-// Reads every contribution day of a GitHub user.
+// Reads every contribution day from the calendar on a public GitHub profile. GitHub's API counts fewer
+// contributions than the profile shows, and the cards sit on that same profile, so they read the calendar that a
+// visitor sees. Its days are UTC days.
 
-const ENDPOINT = 'https://api.github.com/graphql'
+const pageOf = (login, year) => `https://github.com/users/${login}/contributions?from=${year}-01-01&to=${year}-12-31`
 
-async function query(token, body) {
-  const response = await fetch(ENDPOINT, {
-    method: 'POST',
-    // The public profile counts in UTC, so the cards read the same days that a visitor sees.
-    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'time-zone': 'Etc/UTC' },
-    body: JSON.stringify(body),
-  })
-  const { data, errors, message } = await response.json()
-  if (!response.ok || errors) throw new Error(`GitHub refused the calendar: ${errors?.[0].message ?? message}`)
-  return data
+/** Reads one calendar page, oldest day first. Each day is a cell with a date, and a tooltip holds its count. */
+export function parseCalendar(html) {
+  const cells = html.matchAll(/data-date="([\d-]+)"[^>]*\sid="([^"]+)"/g)
+  const dates = new Map([...cells].map(([, date, id]) => [id, date]))
+  const tooltips = html.matchAll(/<tool-tip[^>]*\sfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contribution/g)
+  return [...tooltips]
+    .filter(([, id]) => dates.has(id))
+    .map(([, id, count]) => ({ date: dates.get(id), count: count === 'No' ? 0 : Number(count.replaceAll(',', '')) }))
+    .sort((a, b) => a.date.localeCompare(b.date))
 }
 
-/** Returns the days from the year the account opened until today, oldest first. */
-export async function readCalendar(login, token) {
-  const opened = await query(token, {
-    query: 'query ($login: String!) { user(login: $login) { createdAt } }',
-    variables: { login },
-  })
-  const firstYear = new Date(opened.user.createdAt).getUTCFullYear()
-  const thisYear = new Date().getUTCFullYear()
-  const years = Array.from({ length: thisYear - firstYear + 1 }, (_, i) => firstYear + i)
-  // GitHub answers for one year at most, so each year is its own field in one request.
-  const fields = years.map(
-    (year) => `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${year}-12-31T23:59:59Z") {
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
-    }`,
-  )
-  const { user } = await query(token, {
-    query: `query ($login: String!) { user(login: $login) { ${fields.join('\n')} } }`,
-    variables: { login },
-  })
+/** Returns the days from the first of January of a year until today. */
+export async function readCalendar(login, firstYear) {
   const today = new Date().toISOString().slice(0, 10)
-  const byDate = new Map()
-  for (const year of years) {
-    for (const week of user[`y${year}`].contributionCalendar.weeks) {
-      for (const day of week.contributionDays) {
-        if (day.date.startsWith(String(year)) && day.date <= today) byDate.set(day.date, day.contributionCount)
-      }
-    }
-  }
-  return [...byDate].map(([date, count]) => ({ date, count }))
+  const years = Array.from({ length: Number(today.slice(0, 4)) - firstYear + 1 }, (_, i) => firstYear + i)
+  const pages = await Promise.all(
+    years.map(async (year) => {
+      const response = await fetch(pageOf(login, year))
+      if (!response.ok) throw new Error(`GitHub answered ${response.status} for the calendar of ${year}`)
+      const days = parseCalendar(await response.text())
+      if (days.length < 365) throw new Error(`The calendar of ${year} held ${days.length} days, so its markup changed`)
+      return days
+    }),
+  )
+  return pages.flat().filter((day) => day.date <= today)
 }

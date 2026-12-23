@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { roundUp, smooth } from '../activity.mjs'
+import { parseCalendar } from '../lib/calendar.mjs'
 import { lastWeeks, levelScale, streaks, total } from '../lib/stats.mjs'
 import { blendOutline, glyph, measure } from '../lib/type.mjs'
 import { randomFrom, walk } from '../snake.mjs'
@@ -23,6 +24,21 @@ function daysUntil(last, counts) {
 }
 
 const lengths = ({ current, longest }) => [current.length, longest.length]
+
+test('the calendar page reads as days in order, and a tooltip of another cell is skipped', () => {
+  const html = `
+    <td data-date="2026-12-23" id="day-3-51" data-level="2"></td><td data-date="2026-12-22" id="day-2-51"></td>
+    <td data-date="2026-04-18" id="day-6-16"></td>
+    <tool-tip id="a" for="day-3-51" popover="manual">1 contribution on December 23rd.</tool-tip>
+    <tool-tip id="b" for="day-2-51" popover="manual">No contributions on December 22nd.</tool-tip>
+    <tool-tip id="c" for="day-6-16" popover="manual">1,822 contributions on April 18th.</tool-tip>
+    <tool-tip id="d" for="legend-2" popover="manual">12 contributions</tool-tip>`
+  assert.deepEqual(parseCalendar(html), [
+    { date: '2026-04-18', count: 1822 },
+    { date: '2026-12-22', count: 0 },
+    { date: '2026-12-23', count: 1 },
+  ])
+})
 
 test('a streak runs back from today to the last empty day', () => {
   assert.deepEqual(lengths(streaks(daysUntil('2026-12-23', [5, 5, 5, 5, 0, 1, 2, 3]))), [3, 4])

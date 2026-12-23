@@ -3,7 +3,8 @@ import { test } from 'node:test'
 import { roundUp, smooth } from '../activity.mjs'
 import { parseCalendar } from '../lib/calendar.mjs'
 import { lastWeeks, levelScale, streaks, total } from '../lib/stats.mjs'
-import { blendOutline, glyph, measure } from '../lib/type.mjs'
+import HEADLINE from '../lib/headline.json' with { type: 'json' }
+import { blendOutline, measure } from '../lib/type.mjs'
 import { randomFrom, walk } from '../snake.mjs'
 import { drawActivity } from '../activity.mjs'
 import { drawHero } from '../hero.mjs'
@@ -104,23 +105,23 @@ test('the line never leaves the range of the two days that it joins', () => {
   })
 })
 
-test('the letters of the name keep one structure from light to heavy', () => {
+test('the letters of the headline keep one structure from light to heavy', () => {
   const commands = (outline) => outline.replace(/[^a-z]/g, '')
-  for (const char of 'AkshyHod') {
-    const [light, heavy] = [glyph(char, 300).outline, glyph(char, 800).outline]
-    assert.equal(commands(light), commands(heavy), char)
-    assert.equal(
-      blendOutline(light, heavy, 0)
-        .match(/-?[\d.]+/g)
-        .join(),
-      light.match(/-?\d+/g).join(),
-    )
-    assert.equal(
-      blendOutline(light, heavy, 1)
-        .match(/-?[\d.]+/g)
-        .join(),
-      heavy.match(/-?\d+/g).join(),
-    )
+  const numbers = (outline) => outline.match(/-?[\d.]+/g).join()
+  for (const [word, letters] of Object.entries(HEADLINE.words)) {
+    assert.equal(letters.length, word.length)
+    for (const [, , light, heavy] of letters) {
+      assert.equal(commands(light), commands(heavy), word)
+      assert.equal(numbers(blendOutline(light, heavy, 0)), numbers(light))
+      assert.equal(numbers(blendOutline(light, heavy, 1)), numbers(heavy))
+    }
+  }
+})
+
+test('the headline and the role read the same at both sizes', () => {
+  for (const size of ['wide', 'narrow']) {
+    const card = drawHero(null, { size, live: false })
+    assert.match(card, /<title>Design with purpose, impact with vision\. Staff Design Engineer at FOX</)
   }
 })
 

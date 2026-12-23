@@ -3,7 +3,7 @@
 
 import { busiest, formatDate, formatNumber, total } from './lib/stats.mjs'
 import { EM, glyph, heading, measure, text } from './lib/type.mjs'
-import { EMBER, GREY, panel, round, stops, TEXT } from './lib/theme.mjs'
+import { EMBER, LIGHT, panel, round, SLATE, stops, TEXT } from './lib/theme.mjs'
 
 const LAP = 365 // days
 const RING = { inner: 108, shortest: 5, reach: 42 } // px
@@ -69,8 +69,8 @@ function ring(days, center, head, live) {
   // The pulse is timed so that one of its beats lands when the light arrives.
   const beat = round(CYCLE.run % CYCLE.pulse)
   return `<g stroke-linecap="round" stroke-width="1.5">
-      <path stroke="${GREY[800]}" d="${ahead.join('')}"/>
-      <g stroke="${GREY[50]}">${passed.join('')}</g>
+      <path stroke="${SLATE[800]}" d="${ahead.join('')}"/>
+      <g stroke="${LIGHT.bright}">${passed.join('')}</g>
       <path stroke="${head}" stroke-width="2.4" d="${tick(shown[today], today)}"/>
     </g>
     ${live ? `<circle class="halo" style="animation-delay:${beat}s" cx="${x}" cy="${y}" r="3.6" fill="${head}"/>` : ''}
@@ -100,7 +100,7 @@ function odometer(count, { x, y, size }, live) {
 function list(rows, { left, right, top }) {
   return rows.map(([label, value], i) => {
     const y = top + i * ROW
-    return `<path stroke="${GREY[900]}" d="M${left} ${y - 28.5}H${right}"/>
+    return `<path stroke="${SLATE[900]}" d="M${left} ${y - 28.5}H${right}"/>
     ${text(label, { x: left, y, size: 15, fill: TEXT.muted })}
     ${text(value, { x: right, y, size: 15, weight: 600, anchor: 'end' })}`
   })
@@ -153,7 +153,7 @@ export function drawStreak(data, { size, live }) {
     </linearGradient>
     <mask id="window"><rect x="${center.x - 100}" y="${top}" width="200" height="${height}" fill="url(#rims)"/></mask>
     ${live ? spin({ x: center.x - 100, y: top - 20, width: 200, height: height + 40 }) : ''}`,
-    body: `${ring(run, center, running ? EMBER : GREY[400], live)}
+    body: `${ring(run, center, running ? EMBER : SLATE[400], live)}
     ${odometer(count, figure, live)}
     ${text(unit, { x: center.x, y: center.y + 50, size: 16, fill: TEXT.muted, anchor: 'middle' })}
     ${heading(running ? 'My streak' : 'My longest streak', LEGEND, { x: at.left, y: at.top })}

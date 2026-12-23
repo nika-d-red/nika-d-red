@@ -9,7 +9,7 @@
 
 import { lastWeeks, levelScale } from './lib/stats.mjs'
 import { heading } from './lib/type.mjs'
-import { blend, EMBER, GREY, mix, panel, round, stops } from './lib/theme.mjs'
+import { blend, EMBER, lightAt, mix, panel, round, SLATE, stops } from './lib/theme.mjs'
 
 const LOOP = 46 // seconds for the whole route
 const START = 0.3 // share of the route behind the snake at the first frame
@@ -17,14 +17,14 @@ const REGROW = 0.6 // share of the loop after which an eaten day comes back
 const EATEN = 0.24 // size of an eaten day
 /** The length of a turn as a share of a straight step. A turn is one quadratic curve around the cell. */
 const TURN = (Math.SQRT2 + Math.log(1 + Math.SQRT2)) / (2 * Math.SQRT2)
-const LEVELS = [GREY[900], GREY[700], GREY[500], GREY[300], GREY[50]]
+const LEVELS = [SLATE[900], ...[0, 0.35, 0.65, 1].map(lightAt)]
 /** The body is a stack of strokes that all end at the head, so it tapers and cools toward the tail. */
 const BODY = Array.from({ length: 10 }, (_, i) => {
   const share = i / 9
   return {
     cells: mix(16, 2, share),
     width: mix(0.2, 0.74, share ** 0.7),
-    color: blend(GREY[900], EMBER, mix(0.2, 1, share)),
+    color: blend(SLATE[900], EMBER, mix(0.2, 1, share)),
   }
 })
 
@@ -119,7 +119,7 @@ function snake({ length }, step, live) {
     return `<use href="#route" stroke-width="${round(width * step)}" stroke="${color}" stroke-dasharray="${round(part)} ${round(length - part)}" stroke-dashoffset="${round(part - START * length)}">${slide}</use>`
   })
   const eye = (side) =>
-    `<circle cx="${round(step * 0.12)}" cy="${round(side * step * 0.17)}" r="${round(step * 0.09)}" fill="${GREY[1000]}"/>`
+    `<circle cx="${round(step * 0.12)}" cy="${round(side * step * 0.17)}" r="${round(step * 0.09)}" fill="${SLATE[1000]}"/>`
   const still = `keyPoints="${START};${START}" keyTimes="0;1" calcMode="linear" dur="1s" fill="freeze"`
   return `<g stroke-linecap="round" stroke-linejoin="round">${body.join('')}</g>
     <g>

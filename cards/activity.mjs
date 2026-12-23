@@ -2,7 +2,7 @@
 
 import { busiest, formatDate, formatNumber, total } from './lib/stats.mjs'
 import { heading, measure, text } from './lib/type.mjs'
-import { EMBER, GREY, panel, round, stops, TEXT } from './lib/theme.mjs'
+import { EMBER, LIGHT, panel, round, SLATE, stops, TEXT } from './lib/theme.mjs'
 
 const SPAN = 30 // days
 const CYCLE = { length: 8, run: 3.2 } // seconds
@@ -64,7 +64,7 @@ export function drawActivity({ days }, { size, live }) {
   const line = smooth(points)
   const grid = [0, ceiling / 2, ceiling].map((count) => {
     const y = round(yOf(count)) + 0.5
-    return `<path stroke="${count === 0 ? GREY[800] : GREY[900]}" d="M${left} ${y}H${right}"/>${text(formatNumber(count), { x: left - 14, y: y + 4, size: 12.5, fill: TEXT.muted, anchor: 'end' })}`
+    return `<path stroke="${count === 0 ? SLATE[800] : SLATE[900]}" d="M${left} ${y}H${right}"/>${text(formatNumber(count), { x: left - 14, y: y + 4, size: 12.5, fill: TEXT.muted, anchor: 'end' })}`
   })
   const dates = Array.from({ length: layout.dates }, (_, i) => {
     const day = Math.round((i * (SPAN - 1)) / (layout.dates - 1))
@@ -86,16 +86,16 @@ export function drawActivity({ days }, { size, live }) {
     ...layout,
     label: `${sum} contributions in the last ${SPAN} days`,
     style: live ? STYLE : '',
-    defs: `<linearGradient id="fill" x2="0" y2="1">${stops([0, '#fff', 0.2], [1, '#fff', 0])}</linearGradient>`,
+    defs: `<linearGradient id="fill" x2="0" y2="1">${stops([0, LIGHT.dim, 0.5], [1, LIGHT.dim, 0])}</linearGradient>`,
     body: `${heading(`The last ${SPAN} days`, `${sum} contributions, about ${average} a day.`, title)}
     ${grid.join('')}
     <path fill="url(#fill)" d="${line}V${bottom}H${left}z"/>
-    <path stroke="${GREY[50]}" stroke-width="2" stroke-linejoin="round" d="${line}"/>
+    <path stroke="${SLATE[50]}" stroke-width="2" stroke-linejoin="round" d="${line}"/>
     ${live ? comet : ''}
-    <circle cx="${round(peakX)}" cy="${round(peakY)}" r="3.4" fill="${GREY[50]}"/>
+    <circle cx="${round(peakX)}" cy="${round(peakY)}" r="3.4" fill="${SLATE[50]}"/>
     ${text(peakName, { x: nameX, y: peakY - 12, size: 13.5, weight: 600, anchor: 'middle' })}
     ${live ? `<circle class="halo" cx="${todayX}" cy="${todayY}" r="4" fill="${EMBER}"/>` : ''}
-    <circle cx="${todayX}" cy="${todayY}" r="4.4" fill="${EMBER}" stroke="${GREY[975]}" stroke-width="2"/>
+    <circle cx="${todayX}" cy="${todayY}" r="4.4" fill="${EMBER}" stroke="${SLATE[975]}" stroke-width="2"/>
     ${dates.join('')}`,
   })
 }

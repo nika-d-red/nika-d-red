@@ -8,7 +8,7 @@
 
 import { busiest, formatDate, formatNumber, lastWeeks, total } from './lib/stats.mjs'
 import { heading, measure, text } from './lib/type.mjs'
-import { blend, EMBER, GREY, panel, round, TEXT } from './lib/theme.mjs'
+import { blend, EMBER, lightAt, panel, round, SLATE, TEXT } from './lib/theme.mjs'
 
 const FOOTPRINT = 0.8 // share of a cell
 const FLOOR = 3 // px, the height of a day with one contribution
@@ -49,14 +49,14 @@ function tower([x, y], { u, v }, height, color) {
   const lid = face(color, corner(0, 0, height), corner(1, 0, height), corner(1, 1, height), corner(0, 1, height))
   if (height === 0) return lid
   const front = face(
-    blend(GREY[1000], color, 0.52),
+    blend(SLATE[1000], color, 0.52),
     corner(0, 1, 0),
     corner(1, 1, 0),
     corner(1, 1, height),
     corner(0, 1, height),
   )
   const side = face(
-    blend(GREY[1000], color, 0.3),
+    blend(SLATE[1000], color, 0.3),
     corner(1, 0, 0),
     corner(1, 1, 0),
     corner(1, 1, height),
@@ -88,8 +88,8 @@ export function drawYear({ days }, { size, live }) {
   const city = weeks.map((week, i) => {
     const towers = week.map((day, j) => {
       const share = Math.sqrt(day.count / peak.count)
-      const grey = day.count === 0 ? GREY[900] : blend(GREY[600], GREY[50], share)
-      return tower(at(i, j), layout, heightOf(day), day === today ? EMBER : grey)
+      const tone = day.count === 0 ? SLATE[900] : lightAt(share)
+      return tower(at(i, j), layout, heightOf(day), day === today ? EMBER : tone)
     })
     const delay = round((i / weeks.length) * WAVE.run)
     return `<g${live ? ` class="week" style="animation-delay:${delay}s"` : ''}>${towers.join('')}</g>`
@@ -114,7 +114,7 @@ export function drawYear({ days }, { size, live }) {
     body: `${heading(size === 'wide' ? 'My last year' : 'My last six months', `${lead}.`, title)}
     ${city.join('\n    ')}
     ${months.join('')}
-    <path stroke="${GREY[500]}" d="M${round(px)} ${round(tip - 5)}V${round(tip - 23)}"/>
+    <path stroke="${SLATE[500]}" d="M${round(px)} ${round(tip - 5)}V${round(tip - 23)}"/>
     ${text(peakName, { x: nameX, y: tip - 30, size: 13.5, weight: 600, anchor: 'middle' })}`,
   })
 }
